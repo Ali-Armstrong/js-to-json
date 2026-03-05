@@ -1,0 +1,49 @@
+{
+  "name": "js-to-json",
+  "displayName": "JS to JSON Converter",
+  "description": "Convert JavaScript object literals to valid JSON",
+  "version": "0.0.1",
+  "publisher": "Ali-Alchemist",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "license": "MIT",
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "js-to-json.convert",
+        "title": "JS to JSON: Convert Selection"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "js-to-json.convert",
+        "key": "ctrl+shift+j",
+        "mac": "cmd+shift+j",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "js-to-json.convert",
+          "group": "1_modification",
+          "when": "editorTextFocus"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.x",
+    "typescript": "^5.3.0"
+  }
+}
